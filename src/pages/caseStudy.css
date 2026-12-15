@@ -1,0 +1,133 @@
+.case-study {
+  --edge: max(5vw, (100vw - 1260px) / 2);
+  --rule: #23354b;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 82% 42%, #0c2735, transparent 52%), #070e19;
+  color: #e8f1fb;
+  font-variant-numeric: tabular-nums;
+}
+.case-study header, .case-study footer, .cs-heading, .cs-ticket, .cs-rows > div, .cs-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.case-study header, .case-study footer {
+  padding: 14px var(--edge);
+  background: #080f1b;
+  color: #aebfd2;
+  border-bottom: 1px solid var(--rule);
+}
+.case-study header b {font-size: 1.2rem; letter-spacing: -.03em}
+.case-study :is(button,select) {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem .95rem;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #d8e8fa;
+  border: 1px solid #31455f;
+  border-radius: .55rem;
+  background: #101d2f;
+  cursor: pointer;
+}
+.case-study button:disabled {opacity: .4; cursor: default}
+.case-study button:hover:enabled, .case-study button[aria-pressed=true] {border-color: #69dfef; color: #8cefff; background: #103448}
+.case-study :focus-visible {outline: 2px solid #67e8f9; outline-offset: 3px}
+.case-study main {
+  padding: clamp(22px,5vh,68px) var(--edge);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cs-heading {justify-content: flex-start; color: #9bafc8; font-size: .9rem; margin-bottom: 1.4rem}
+.cs-heading label {position: relative}
+.cs-heading select {appearance: none; color: #67e8f9; padding-right: 2.5rem}
+.cs-heading svg {position: absolute; right: 12px; top: 12px; pointer-events: none}
+.cs-layout {display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 5vw}
+.case-study h1 {
+  font-size: clamp(2rem,3.55vw,3.65rem);
+  line-height: 1.09;
+  font-weight: 650;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  outline: none;
+}
+.cs-point {font-size: clamp(1.08rem,1.48vw,1.4rem); color: #c1d1e2; margin: 1.25rem 0 1.7rem; line-height: 1.55}
+.cs-course {display: flex; gap: .8rem; align-items: flex-start; border-top: 1px solid var(--rule); padding-top: 1.15rem; color: #aebfd2}
+.cs-course svg {flex-shrink: 0; color: #67e8f9}
+.cs-course b {color: #88e4f5; font-weight: 600}
+.cs-board {
+  background: #101e31;
+  border: 1px solid #2c455f;
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 60px #03070e44;
+  padding: clamp(18px,2.3vw,36px);
+  font-size: clamp(1rem,1.35vw,1.25rem);
+}
+.cs-ticket, .cs-route {background: #0a1625; border: 1px solid #2b465e; padding: .9rem 1rem; border-radius: .7rem}
+.cs-ticket strong, .cs-pair strong {display: block; font-size: clamp(1.15rem,1.65vw,1.6rem); margin-top: .2rem}
+.case-study small {display: block; color: #8fabc4; font-weight: 600; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase}
+.cs-flow {counter-reset: flow; margin: 1rem 0}
+.cs-flow li {display: grid; grid-template-columns: 1.7rem 1fr 1.65fr; align-items: center; gap: .6rem; color: #bfd0df; font-size: .94em; padding: .52rem 0}
+.cs-flow li::before {counter-increment: flow; content:counter(flow); text-align: center; border-radius: 50%; color: #67e8f9; background: #153749; line-height: 1.7rem}
+.cs-flow b {color: #eff6ff; font-weight: 600}
+.cs-caption {font-size: .85rem; color: #a2bad0; border-top: 1px solid #2b4057; padding-top: .8rem}
+.cs-route {color: #9dedff; font-weight: 600; text-align: center; margin-bottom: .7rem}
+.cs-rows > div {padding: .75rem 0; border-bottom: 1px solid #273950}
+.cs-rows dt {color: #bfcee2}
+.cs-rows dd {font-weight: 600; text-align: right}
+.cs-result {flex-wrap: wrap; padding-top: 1.2rem; gap: .35rem; color: #c7d7ea}
+.cs-result strong {font-size: clamp(1.45rem,2.1vw,2rem); color: #67e8f9; letter-spacing: -.03em}
+.cs-fill {display: flex; margin-bottom: 1rem; border-radius: .6rem; overflow: hidden; text-align:center; font-weight: 700; color: #042331; background: #283d57}
+.cs-fill span {background: #67e8f9; padding: 1rem 0}
+.cs-fill span + span {background: #a7f3d0}
+.cs-fill .cs-wait {background: transparent; color: #cad8ea; flex: 1}
+.cs-pair, .cs-notes {display:grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem}
+.cs-pair {font-size: .94em}
+.cs-presets {display:flex; flex-wrap: wrap; gap: 6px}
+.cs-presets button {flex-grow: 1; justify-content:center; padding:.5rem}
+.cs-notes {padding: 1.1rem 1.4rem; color:#d3dfed; background:#0c1828; border-left: 3px solid #fbbf24; border-radius:.3rem}
+.cs-notes small {color:#fcd375; margin-bottom:.35rem}
+.case-study footer {position:sticky; bottom:0; border-top:1px solid var(--rule); border-bottom:none}
+.case-study footer .cs-next {background:#67e8f9; color:#082331; min-width: 7rem; justify-content:center}
+.cs-progress, .cs-progress > div {display:flex; align-items:center; gap: .35rem}
+.cs-progress span {margin-right:.75rem; font-size:.9rem}
+.cs-progress button {width: clamp(18px,3vw,48px); height:32px; border:none; background:transparent; padding:0}
+.cs-progress button::after {content:''; width:100%; height:5px; border-radius:3px; background:#2a415a}
+.cs-progress button[data-done=true]::after {background:#218d9d}
+.cs-progress button[aria-current]::after {background:#67e8f9}
+@media(min-width: 851px) and (max-height: 860px) {
+  .case-study header, .case-study footer {padding-block: 8px}
+  .case-study main {padding-block: 12px}
+  .cs-heading {margin-bottom: .75rem}
+  .cs-board {padding: 1.15rem 1.4rem}
+  .cs-flow {margin: .6rem 0}
+  .cs-flow li {padding-block: .32rem}
+  .cs-rows > div {padding-block: .55rem}
+  .cs-notes {margin-top: 1rem; padding-block: .8rem}
+  .cs-point {margin: 1rem 0}
+}
+@media(max-width: 850px) {
+  .cs-layout, .cs-notes {grid-template-columns:1fr; gap:1.2rem}
+  .cs-progress > div {display:none}
+  .cs-point {margin: .75rem 0}
+  .cs-course {padding-top:.75rem; font-size:.9rem}
+  .case-study header, .case-study footer {gap: .35rem; padding-block: .7rem}
+  .case-study :is(button, select) {font-size:.8rem; padding:.55rem}
+  .cs-heading select {padding-right:2.2rem}
+  .cs-ticket {flex-wrap: wrap}
+  .cs-flow li {grid-template-columns:1.7rem 1fr}
+  .cs-flow li::before {grid-row: span 2}
+  .cs-flow li {row-gap:0}
+}
+@media(max-width: 480px) {
+  .cs-pair {grid-template-columns:1fr}
+  .case-study header b {font-size:1rem}
+  .cs-progress span {margin:0}
+  .cs-rows > div {flex-wrap: wrap; gap:.25rem}
+}
